@@ -1,0 +1,9 @@
+time_budget_min,scenario,extra_min_est,new_residents_est,new_stops,new_detours,extra_road_m,newly_reached_pct_uncovered
+1,best_within_1min,1.0,471.8,2,0,0,4.32
+2,4_stop_no_detour,2.0,638.5,4,0,0,5.85
+3,best_within_3min,2.64,710.8,4,1,191,6.51
+5,best_within_5min,4.98,988.5,5,1,743,9.05
+8,best_within_8min,7.21,1156.8,7,2,1113,10.59
+10,best_within_8min,7.21,1156.8,7,2,1113,10.59
+15,best_within_15min,12.21,1294.7,7,2,2612,11.86
+20,best_within_15min,12.21,1294.7,7,2,2612,11.86

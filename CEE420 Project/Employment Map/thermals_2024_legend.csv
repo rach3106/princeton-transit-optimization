@@ -1,0 +1,6 @@
+ColorId,RGB,MinJobDensity,MaxJobDensity,Units
+1,"204,204,238",5.0,1200.0,Jobs per square mile
+2,"153,153,221",1201.0,4787.0,Jobs per square mile
+3,"102,102,204",4788.0,10765.0,Jobs per square mile
+4,"51,51,187",10766.0,19133.0,Jobs per square mile
+5,"0,0,170",19134.0,29894.0,Jobs per square mile

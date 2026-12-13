@@ -1,0 +1,137 @@
+{
+  "baseline_residents_outside_400m_est": 10919.9,
+  "population_est_total": 30685,
+  "existing_local_length_m": 24880.3,
+  "existing_circuit_minutes_published_sample": 82,
+  "existing_next_departure_interval_minutes_published_sample": 85,
+  "max_existing_layover_minutes_illustrative": 3,
+  "baseline_stop_only_3": {
+    "people": 581.8,
+    "extra_min": 1.5
+  },
+  "baseline_stop_only_4": {
+    "people": 638.5,
+    "extra_min": 2.0
+  },
+  "candidate_single_detours_tested": 75,
+  "candidate_pair_detours_shortlisted": 24,
+  "candidate_service_options_evaluated": 1283,
+  "extension_only_variants_from_best_full_options": {
+    "3": {
+      "new_street_stops": 1,
+      "new_people_from_new_street_stops_alone": 174.2,
+      "extra_minutes_without_original_street_added_stops": 1.14
+    },
+    "5": {
+      "new_street_stops": 1,
+      "new_people_from_new_street_stops_alone": 350.0,
+      "extra_minutes_without_original_street_added_stops": 2.98
+    },
+    "8": {
+      "new_street_stops": 2,
+      "new_people_from_new_street_stops_alone": 517.7,
+      "extra_minutes_without_original_street_added_stops": 4.71
+    },
+    "15": {
+      "new_street_stops": 3,
+      "new_people_from_new_street_stops_alone": 661.5,
+      "extra_minutes_without_original_street_added_stops": 10.21
+    }
+  },
+  "assumed_speed_kmh": 18,
+  "assumed_extra_stop_dwell_seconds": 30,
+  "all_original_stops_and_shopping_visits_preserved_in_route_shape": true,
+  "outcomes": {
+    "1": {
+      "new_people": 471.8,
+      "extra_min": 1.0,
+      "new_stops": 2,
+      "detours": 0,
+      "extra_road_m": 0,
+      "detour_ids": []
+    },
+    "2": {
+      "new_people": 638.5,
+      "extra_min": 2.0,
+      "new_stops": 4,
+      "detours": 0,
+      "extra_road_m": 0,
+      "detour_ids": []
+    },
+    "3": {
+      "new_people": 710.8,
+      "extra_min": 2.64,
+      "new_stops": 4,
+      "detours": 1,
+      "extra_road_m": 191.0,
+      "detour_ids": [
+        40
+      ]
+    },
+    "5": {
+      "new_people": 988.5,
+      "extra_min": 4.98,
+      "new_stops": 5,
+      "detours": 1,
+      "extra_road_m": 743.1,
+      "detour_ids": [
+        22
+      ]
+    },
+    "8": {
+      "new_people": 1156.8,
+      "extra_min": 7.21,
+      "new_stops": 7,
+      "detours": 2,
+      "extra_road_m": 1113.5,
+      "detour_ids": [
+        22,
+        58
+      ]
+    },
+    "10": {
+      "new_people": 1156.8,
+      "extra_min": 7.21,
+      "new_stops": 7,
+      "detours": 2,
+      "extra_road_m": 1113.5,
+      "detour_ids": [
+        22,
+        58
+      ]
+    },
+    "15": {
+      "new_people": 1294.7,
+      "extra_min": 12.21,
+      "new_stops": 7,
+      "detours": 2,
+      "extra_road_m": 2612.1,
+      "detour_ids": [
+        1,
+        58
+      ]
+    },
+    "20": {
+      "new_people": 1294.7,
+      "extra_min": 12.21,
+      "new_stops": 7,
+      "detours": 2,
+      "extra_road_m": 2612.1,
+      "detour_ids": [
+        1,
+        58
+      ]
+    }
+  },
+  "caveats": [
+    "Candidate road routing heuristic; not exhaustive network-global optimization.",
+    "400m Euclidean distances, not 400m walking-network service areas.",
+    "Uniform Census block density; result is estimated residents, not predicted ridership.",
+    "All_Transit_Stops mixed transit inventory assumed active for existing coverage.",
+    "30s/stop and 18kmh are assumptions; traffic, stops, signals, driver break and reliability excluded.",
+    "OSM road tags do not verify actual bus clearance or stop curb legality.",
+    "Published sample route calls from Dec 2025; verify current operational schedule.",
+    "Pair detours are filtered shortlist, not full combinatorial search.",
+    "Options estimated on single circuit; extra vehicle/frequency implications require transit agency input."
+  ]
+}

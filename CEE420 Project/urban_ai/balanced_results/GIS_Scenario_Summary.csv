@@ -1,0 +1,12 @@
+scenario,new_residents_est,new_stops,new_detours,added_road_m,added_minutes_est,pct_baseline_uncovered_reached
+3_stop_no_detour,581.8,3,0,0,1.5,5.33
+4_stop_no_detour,638.5,4,0,0,2.0,5.85
+best_within_1min,471.8,2,0,0,1.0,4.32
+best_within_3min,710.8,4,1,191.0,2.64,6.51
+best_within_5min,988.5,5,1,743.1,4.98,9.05
+best_within_8min,1156.8,7,2,1113.5,7.21,10.59
+best_within_15min,1294.7,7,2,2612.1,12.21,11.86
+extension_only_3min_variant,174.2,1,1,191.0,1.14,1.6
+extension_only_5min_variant,350.0,1,1,743.1,2.98,3.2
+extension_only_8min_variant,517.7,2,2,1113.5,4.71,4.74
+extension_only_15min_variant,661.5,3,2,2612.1,10.21,6.06

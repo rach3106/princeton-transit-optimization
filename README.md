@@ -10,7 +10,7 @@
 
 This project investigates opportunities to improve geographic public transportation accessibility within the Municipality of Princeton, New Jersey, through targeted modifications to its existing Loop Local bus service.
 
-Using QGIS, Census population data, and Python-based geospatial optimization, the study identifies underserved residential areas and evaluates potential bus stop additions and route extensions while minimizing additional travel time.
+The study integrates Geographic Information Systems (GIS), Census population data, and Python-based geospatial optimization to identify underserved residential areas and evaluate potential bus stop additions and route extensions.
 
 ## Research Question
 
@@ -21,13 +21,26 @@ How can the Municipality of Princeton improve geographic transit accessibility f
 - Approximately 10,920 residents (35.6% of Princeton's population) live beyond the 400-meter accessibility threshold of an existing transit stop.
 - 1,283 candidate service configurations were evaluated.
 - The recommended configuration introduces seven additional bus stops and two street detours near Prospect and Guyot Avenues.
-- Approximately 1,157 previously underserved residents could gain geographic transit access.
-- The geographically underserved population could decrease by 10.6%.
-- The recommended configuration adds approximately 1.11 kilometers of net road travel and 7.21 minutes per circuit while preserving all 24 existing scheduled stop calls.
+- Approximately 1,157 previously underserved residents could gain geographic transit access, representing a 10.6% reduction in the geographically underserved population.
+- The proposed modifications add approximately 1.11 kilometers of net road travel and 7.21 minutes per circuit while preserving all 24 existing scheduled stop calls.
 
 ## Existing Transit Network
 
 ![Existing Transit Network](CEE420%20Project/ALL%20Transit.png)
+
+The existing transportation network includes Princeton Loop Local, Princeton Loop Express, Princeton University's TigerTransit, and NJ Transit routes 605 and 606.
+
+## Existing Transit Coverage
+
+![Existing Transit Coverage](CEE420%20Project/Existing%20Transit%20Coverage.png)
+
+A 400-meter straight-line accessibility threshold was used to identify geographic transit coverage gaps. Population estimates were calculated using area-weighted 2020 Census block data.
+
+## Proposed Transit Coverage
+
+![Proposed Transit Coverage](CEE420%20Project/Proposed%20Transit%20Coverage.png)
+
+The recommended configuration combines additional stops along the existing Loop Local alignment with targeted street detours near Prospect and Guyot Avenues.
 
 ## Scenario Comparison
 
@@ -44,10 +57,10 @@ Population estimates are rounded to the nearest resident.
 
 ### GIS Accessibility Analysis
 
-- Map existing Princeton Loop, TigerTransit, and NJ Transit routes and stops.
-- Generate and dissolve 400-meter straight-line accessibility buffers around existing transit stops.
+- Map existing public transportation routes and stops using QGIS.
+- Generate and dissolve 400-meter straight-line buffers around existing transit stops.
 - Identify geographic coverage gaps within Princeton's municipal boundary.
-- Estimate underserved populations using area-weighted 2020 Census block population data.
+- Estimate underserved populations using area-weighted Census block population data.
 
 ### Python-Based Route Optimization
 
@@ -56,7 +69,36 @@ Population estimates are rounded to the nearest resident.
 - Screen candidate routes based on road connectivity, access restrictions, and preservation of existing scheduled stops.
 - Select proposed bus stops using a greedy optimization heuristic that maximizes marginal population coverage.
 - Estimate additional circuit time using an assumed average bus speed of 18 km/h and 30 seconds of additional time per proposed stop.
-- Compare candidate service configurations under different travel-time constraints.
+- Compare alternative service configurations under different travel-time constraints.
+
+## Repository Structure
+
+The repository contains the GIS datasets, QGIS projects, Python scripts, computational results, maps, and research presentation developed throughout this study.
+
+    princeton-transit-optimization/
+    ├── README.md
+    └── CEE420 Project/
+        ├── Princeton_Optimization_Inputs.gpkg
+        ├── Princeton_Roads_For_Optimizer.gpkg
+        ├── Princeton Transit.qgz
+        ├── Princeton Transit Proposed.qgz
+        ├── ALL Transit.png
+        ├── Existing Transit Coverage.png
+        ├── Proposed Transit Coverage.png
+        ├── Princeton_Transit_Poster_Updated_Maps.pdf
+        ├── Princeton_Transit_Poster_Updated_Maps.pptx
+        ├── Other GIS datasets and supporting materials
+        └── urban_ai/
+            ├── loop_local_portfolio_optimizer.py
+            ├── loop_local_rejoin_optimizer.py
+            ├── princeton_route_optimizer.py
+            ├── plot_balanced.py
+            ├── requirements.txt
+            ├── README_Balanced_Extensions.md
+            ├── tests/
+            └── balanced_results/
+
+The structure above highlights the primary project files and is not an exhaustive inventory.
 
 ## Tools and Technologies
 
@@ -71,23 +113,13 @@ Population estimates are rounded to the nearest resident.
 - Pyogrio
 - ChatGPT (AI-assisted programming)
 
-## Repository Contents
-
-The `CEE420 Project` directory contains the geographic datasets, transit maps, and computational materials used in this study.
-
-The `CEE420 Project/urban_ai` directory contains the Python optimization materials, including the main optimization script, supporting scripts, dependency requirements, and generated results.
-
-The main optimization script is `loop_local_portfolio_optimizer.py`.
-
-## Reproducing the Analysis
+## Reproducing the Optimization
 
 ### 1. Download the repository
 
-Download this repository by selecting **Code > Download ZIP**, or clone the repository using Git.
+Select **Code > Download ZIP** on GitHub, or clone the repository using Git.
 
-Extract the downloaded files and open the repository directory in a terminal.
-
-Python 3.12 is recommended.
+Extract the downloaded files and open a terminal in the repository's root directory.
 
 ### 2. Navigate to the project directory
 
@@ -95,40 +127,48 @@ Python 3.12 is recommended.
 cd "CEE420 Project"
 ```
 
-### 3. Install the required dependencies
+### 3. Install Python dependencies
+
+Python 3.12 was used to develop the analysis.
 
 ```bash
 python -m pip install -r urban_ai/requirements.txt
 ```
 
-### 4. Run the reproducibility workflow
+### 4. Run the optimization model
 
 ```bash
-python reproduce.py
+python urban_ai/loop_local_portfolio_optimizer.py --inputs Princeton_Optimization_Inputs.gpkg --roads Princeton_Roads_For_Optimizer.gpkg --output-dir urban_ai/balanced_results
 ```
 
-This workflow executes the optimization algorithm, regenerates the scenario comparisons and geographic outputs, and runs the automated tests.
+The optimization uses the two supplied GeoPackages to evaluate potential modifications to the Loop Local bus service.
 
-### 5. View the generated results
+### 5. Automated tests
 
-The primary optimization outputs are located in:
+The `urban_ai/tests/` directory contains automated tests developed to evaluate aspects of the optimization calculations and route construction.
 
-`CEE420 Project/urban_ai/balanced_results/`
+```bash
+python -m unittest discover -s urban_ai/tests -v
+```
 
-These outputs include revised route alignments, proposed bus stops, detour geometries, and numerical scenario comparisons.
+### 6. Examine the results
 
-Geographic outputs can be opened and examined in QGIS.
+The saved optimization outputs are available in:
 
-### Expected Results
+[Optimization Results](CEE420%20Project/urban_ai/balanced_results/)
 
-Using the supplied datasets, the expected outcome for the recommended configuration is:
+These include geographic outputs, scenario comparisons, numerical summaries, and generated visualizations.
 
-- Additional residents reached: approximately 1,157
-- Proposed new stops: 7
-- Street detours: 2
-- Additional circuit time: 7.21 minutes
+The supporting visualization script, `plot_balanced.py`, is also included. Some supporting scripts may require local file-path adjustments to match the downloaded directory structure.
 
-Successful reproduction verifies computational consistency rather than the real-world feasibility of the proposed transit modifications.
+The execution instructions have been prepared for the repository's current file organization but have not been independently verified through a fresh installation.
+
+Successful computational reproduction does not establish the real-world operational feasibility of the proposed transit modifications.
+
+## Research Poster
+
+- [View the Research Poster (PDF)](CEE420%20Project/Princeton_Transit_Poster_Updated_Maps.pdf)
+- [PowerPoint Presentation](CEE420%20Project/Princeton_Transit_Poster_Updated_Maps.pptx)
 
 ## Data Sources
 
@@ -139,31 +179,31 @@ Successful reproduction verifies computational consistency rather than the real-
 - [NJ Transit Developer Portal](https://developer.njtransit.com/)
 - [OpenStreetMap](https://www.openstreetmap.org/)
 
+Road-network and map data © OpenStreetMap contributors.
+
 ## Limitations
 
 - Geographic accessibility is measured using straight-line distance rather than actual pedestrian-network distance.
 - Population estimates assume a uniform distribution of residents within each Census block.
-- Population data is based on the 2020 Census, while transit data reflects information assembled in 2026.
-- Differences in transit service frequency, operating schedules, and passenger needs are not incorporated into the geographic coverage measure.
+- Population data is based on the 2020 Census, while transit information was assembled in 2026.
+- Differences in transit service frequency and operating schedules are not incorporated into the geographic coverage measure.
 - Travel-time estimates rely on simplified operating assumptions.
 - The heuristic optimization does not guarantee a globally optimal solution.
-- Physical roadway suitability and proposed stop locations require further field-based assessments.
+- Roadway suitability and proposed stop locations require further field-based assessments.
 
 The findings are intended to support preliminary municipal transportation planning rather than serve as implementation-ready designs.
 
 ## Fairness and Privacy
 
-The optimization prioritizes population coverage and does not explicitly account for differences in transportation needs, household vehicle ownership, income, age, or disability status.
+The optimization prioritizes population coverage without explicitly accounting for differences in transportation needs, household vehicle ownership, income, age, or disability status. Future evaluations could incorporate these indicators to better assess transportation equity.
 
-Future evaluations could incorporate these indicators to better assess transportation equity.
-
-This study uses publicly available geographic information and aggregated Census population data rather than individual travel records or personally identifiable information.
+The study uses publicly available geographic information and aggregated Census population data rather than individual travel records or personally identifiable information.
 
 ## AI Use Disclosure
 
 OpenAI's ChatGPT was used extensively throughout this project as a programming, technical, and writing assistant. Its primary contribution was generating, debugging, and refining the Python implementation through iterative prompting.
 
-The author defined the research question, selected and prepared the geographic datasets, established the optimization objectives and constraints, conducted GIS analysis and visualization in QGIS, reviewed the computational outputs, and directed revisions to the model.
+The author defined the research question, selected and prepared the geographic datasets, established the optimization objectives and constraints, conducted GIS analysis and visualization in QGIS, reviewed computational outputs, and directed revisions to the model.
 
 ChatGPT additionally assisted with GIS troubleshooting, automated testing, documentation, poster development, and report writing.
 
@@ -177,6 +217,6 @@ The optimization uses conventional geospatial and graph-based algorithms rather 
 - Incorporate transportation equity indicators into future optimization models.
 - Conduct pilot testing and collect community feedback before permanent implementation.
 
-## Acknowledgments
+---
 
 This project was completed as part of CEE 420: Urban AI at Princeton University during the Fall 2026 semester.
